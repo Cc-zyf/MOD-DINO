@@ -1,0 +1,4 @@
+KIND='subpatch'
+DEFAULT_STRENGTH=0.05
+CANDIDATE_ID='03_subpatch_local_residual_fix'
+EXPECTED_ADDED_PARAMETERS=12272

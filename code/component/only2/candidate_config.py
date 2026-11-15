@@ -1,0 +1,4 @@
+KIND='subpatch'
+DEFAULT_STRENGTH=0.05
+CANDIDATE_ID='final_only2_adaptive_dense_subpatch'
+EXPECTED_ADDED_PARAMETERS=12272

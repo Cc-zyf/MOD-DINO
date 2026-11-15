@@ -1,0 +1,74 @@
+{
+  "R1_MRF_ASPP": {
+    "kind": "aspp",
+    "strength": "0.05",
+    "expected_id": "R1_MRF_ASPP",
+    "reuse_source": null,
+    "template": "/home/zyf/Desktop/compara_model/segdino/五折/code/v1v2v3",
+    "outputs": "/home/zyf/Desktop/compara_model/segdino/五折/模块替换消融/六替换沙盒/R1_MRF_ASPP/result"
+  },
+  "R2_MRF_RFB": {
+    "kind": "rfb",
+    "strength": "0.05",
+    "expected_id": "R2_MRF_RFB",
+    "reuse_source": null,
+    "template": "/home/zyf/Desktop/compara_model/segdino/五折/code/v1v2v3",
+    "outputs": "/home/zyf/Desktop/compara_model/segdino/五折/模块替换消融/六替换沙盒/R2_MRF_RFB/result"
+  },
+  "R3_ODTSA_StaticOverlap": {
+    "kind": "static",
+    "strength": "0",
+    "expected_id": "K0_strength0",
+    "reuse_source": "/home/zyf/Desktop/compara_model/segdino/五折/模块内部消融/新消融沙盒/K0/result",
+    "template": "/home/zyf/Desktop/compara_model/segdino/五折/模块内部消融/新消融沙盒/K0",
+    "outputs": "/home/zyf/Desktop/compara_model/segdino/五折/模块替换消融/六替换沙盒/R3_ODTSA_StaticOverlap/result"
+  },
+  "R4_ODTSA_ConvStem": {
+    "kind": "stem",
+    "strength": "0.05",
+    "expected_id": "R4_ODTSA_ConvStem",
+    "reuse_source": null,
+    "template": "/home/zyf/Desktop/compara_model/segdino/五折/code/v1v2v3",
+    "outputs": "/home/zyf/Desktop/compara_model/segdino/五折/模块替换消融/六替换沙盒/R4_ODTSA_ConvStem/result"
+  },
+  "R5_LGA_CBAM_V": {
+    "kind": "cbam",
+    "strength": "0.05",
+    "expected_id": "R5_LGA_CBAM_V",
+    "reuse_source": null,
+    "template": "/home/zyf/Desktop/compara_model/segdino/五折/code/v1v2v3",
+    "outputs": "/home/zyf/Desktop/compara_model/segdino/五折/模块替换消融/六替换沙盒/R5_LGA_CBAM_V/result"
+  },
+  "R6_LGA_DWConv_V": {
+    "kind": "dwconv",
+    "strength": "0.05",
+    "expected_id": "D2_deform_dwconv",
+    "reuse_source": "/home/zyf/Desktop/compara_model/segdino/五折/模块内部消融/新消融沙盒/D2/result",
+    "template": "/home/zyf/Desktop/compara_model/segdino/五折/模块内部消融/新消融沙盒/D2",
+    "outputs": "/home/zyf/Desktop/compara_model/segdino/五折/模块替换消融/六替换沙盒/R6_LGA_DWConv_V/result"
+  },
+  "R7_MRF_PPM": {
+    "kind": "ppm",
+    "strength": "0.05",
+    "expected_id": "R7_MRF_PPM",
+    "reuse_source": null,
+    "template": "/home/zyf/Desktop/compara_model/segdino/五折/code/v1v2v3",
+    "outputs": "/home/zyf/Desktop/compara_model/segdino/五折/模块替换消融/六替换沙盒/R7_MRF_PPM/result"
+  },
+  "R8_ODTSA_MultiScale": {
+    "kind": "multiscale",
+    "strength": "0.05",
+    "expected_id": "R8_ODTSA_MultiScale",
+    "reuse_source": null,
+    "template": "/home/zyf/Desktop/compara_model/segdino/五折/code/v1v2v3",
+    "outputs": "/home/zyf/Desktop/compara_model/segdino/五折/模块替换消融/六替换沙盒/R8_ODTSA_MultiScale/result"
+  },
+  "R9_LGA_CA": {
+    "kind": "ca",
+    "strength": "0.05",
+    "expected_id": "R9_LGA_CA",
+    "reuse_source": null,
+    "template": "/home/zyf/Desktop/compara_model/segdino/五折/code/v1v2v3",
+    "outputs": "/home/zyf/Desktop/compara_model/segdino/五折/模块替换消融/六替换沙盒/R9_LGA_CA/result"
+  }
+}

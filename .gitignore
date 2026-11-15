@@ -1,0 +1,39 @@
+# weights and checkpoints
+*.pth
+*.pt
+*.ckpt
+ckpts/
+runs/
+result/
+
+# diagnostics
+*.npz
+*.jsonl
+epoch_summary*
+queue_status*
+*.lock
+*.log
+
+# images produced during analysis
+*.png
+*.jpg
+!docs/figures/*.png
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.venv/
+env/
+
+# datasets / assets are not redistributed
+data/
+assets/
+dinov3/
+web_pth/
+
+# editor / OS
+.DS_Store
+.vscode/
+.idea/
