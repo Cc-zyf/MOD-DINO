@@ -261,6 +261,7 @@ adds +12,272 back.
 | `docs/四沙盒全结果指标汇总_20261031.md` | component-ablation audit, per-fold |
 | `docs/三创新点_设计优势与有效性证据_20261025.md` | design rationale and evidence per module |
 | `docs/三创新点理解与技术梳理.md` | architecture walk-through, useful when drawing figures |
+| `docs/第二创新点演进史.md` | **four-generation evolution of ODTSA** (G0 dense tokens → G1 three rejected candidates → G2 sub-patch reweighting → G3 local-residual fix), with the evidence that drove each change |
 | `docs/SOTA对比表.md` | comparison against 12 published methods |
 | `docs/命名与术语表.md` | naming and terminology used in the paper and figures |
 
