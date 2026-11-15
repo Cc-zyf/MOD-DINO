@@ -10,7 +10,7 @@ MOD-DINO introduces three **non-overlapping** modifications, one per stage of th
 | Symbol | Module | Stage | Mechanism in one line | ΔParams |
 |---|---|---|---|---|
 | **M** | **MRF** — Residual Multi-Receptive-Field alignment | decoder alignment | `1×1 → {DWConv3×3 d=1,2,3} summed → GN → GELU → 1×1`, residual | **−1,394,176** |
-| **O** | **ODTS** — Overlapping Dense Token with sub-patch reweighting | patch embedding | shared pretrained 16×16 kernel at **stride 8** (32×32 grid) + zero-init sub-patch contribution reweighting | **−184,336** (deconv −196,608, conditioner +12,272) |
+| **O** | **ODTSA** — Adaptive Overlapping Dense Token Encoding | patch embedding | one module, two internal branches: (a) **dense projection** — shared pretrained 16×16 kernel at **stride 8** → 32×32 grid; (b) **adaptive reweighting** — zero-init sub-patch contribution reweighting | **−184,336** (deconv −196,608, conditioner +12,272) |
 | **D** | **DLGA** — Deformable Local-Global Aggregation | block-11 attention | 4-point deformable sampling of `V` added to the SDPA output through a zero-initialised projection | **+175,496** |
 
 Net effect: **22.69 M params vs 24.09 M** of the baseline (−5.8%), while improving Dice on all four datasets.
