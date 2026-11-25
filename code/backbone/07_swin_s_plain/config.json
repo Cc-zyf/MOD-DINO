@@ -1,0 +1,21 @@
+{
+  "sandbox": "07_swin_s_plain",
+  "backbone": "swin_s",
+  "enhanced": false,
+  "pretrained": "/home/zyf/Desktop/compara_model/segdino/实验补强_20261117/pretrained/swin_small_patch4_window7_224.pth",
+  "pretrained_sha256": "875218773dbfa716e61c2db6a6620db4d517d410b1a6d42fc908070ac5ca3db7",
+  "input_size": [
+    256,
+    256
+  ],
+  "seed": 42,
+  "epochs": 50,
+  "batch_size": 4,
+  "optimizer": "AdamW",
+  "lr": 0.0001,
+  "weight_decay": 0.0001,
+  "loss": "BCEWithLogitsLoss",
+  "scheduler": null,
+  "formal_authorized": false,
+  "comparison": "plain_3x3_vs_MRF"
+}

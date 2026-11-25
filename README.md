@@ -42,8 +42,9 @@ MOD-DINO/
 │   │   ├── v1v2v3/         ★ the full model reported in the paper
 │   │   └── README.md       configuration rules (read this before running anything)
 │   ├── internal/           module-internal ablation, 9 sandboxes (C1 C2 C3 M1 M2 D1 D2 K0 K10)
-│   └── replacement/        module-replacement experiments, 7 sandboxes
-│                           (R1 R2 R4 R5 R7 R8 R9; R3/R6 reuse K0/D2, declared in experiments.json)
+│   ├── replacement/        module-replacement experiments, 7 sandboxes
+│   │                       (R1 R2 R4 R5 R7 R8 R9; R3/R6 reuse K0/D2, declared in experiments.json)
+│   └── backbone/           cross-backbone transfer study, 10 sandboxes (DINOv3-B, DeiT3-S, ConvNeXt-S, Swin-S, VMamba-S)
 ├── splits/                 5-fold definitions (20 canonical JSON files) + make_folds.py
 ├── results/                tidy per-fold and per-dataset metrics (CSV, no weights)
 ├── tools/                  collect_metrics.py (regenerate results/), set_paths.py (retarget paths)
@@ -203,6 +204,8 @@ and `checkpoint_sha256`, so any number can be traced to the exact file that prod
 
 The replacement table is produced by `code/replacement/summarize.py` (36 rows, each validated against
 `experiment_config`, `TRAIN_COMPLETE.json`, epoch count, test-set identity and checkpoint hash).
+The cross-backbone results (`results/backbone/backbone_summary.csv` and `backbone_folds.csv`, 20 + 100 rows)
+are evaluated via `code/backbone/eval_backbone_formal.py`; see [`code/backbone/README.md`](code/backbone/README.md).
 
 ---
 
@@ -257,7 +260,9 @@ adds +12,272 back.
 | File | Content |
 |---|---|
 | `docs/模块内部消融总结.md` | module-internal ablation (component removal, isoparametric, functional disabling, κ sweep) |
+| `docs/内部消融_全部最佳权重重测_20261123.md` | complete 9-group × 4-dataset × 5-fold (180-run) internal ablation retest report |
 | `docs/模块替换消融总结.md` | 9 external replacements with per-dataset analysis |
+| `docs/骨干替换消融总结.md` | cross-backbone transfer study across 5 backbones (100 runs on BUSI & TN3K) |
 | `docs/四沙盒全结果指标汇总_20261031.md` | component-ablation audit, per-fold |
 | `docs/三创新点_设计优势与有效性证据_20261025.md` | design rationale and evidence per module |
 | `docs/三创新点理解与技术梳理.md` | architecture walk-through, useful when drawing figures |

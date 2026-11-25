@@ -18,8 +18,9 @@ Component ablation (2^3 matrix):
     last path.
 
 Internal ablation:
-    <seg-root>/模块内部消融/新消融沙盒/<id>/result/<ds>/fold<k>/.../summary.json
-    Same tie-breaking rule.
+    Prefer authoritative best-checkpoint re-evaluations under
+    <seg-root>/模块内部消融/新消融沙盒/retest_20261123/<id>/<ds>/fold<k>/*/summary.json,
+    falling back to <id>/result/<ds>/fold<k>/.../summary.json.
 
 Every emitted row keeps `summary_path` so any number can be traced back to the
 exact file that produced it.
@@ -140,14 +141,23 @@ def collect_component(seg_root: Path) -> list[dict]:
 
 def collect_internal(seg_root: Path) -> list[dict]:
     base = seg_root / "模块内部消融" / "新消融沙盒"
+    retest_base = base / "retest_20261123"
     rows = []
     for sb in INTERNAL:
         for ds in DATASETS:
-            root = base / sb / "result" / ds
-            if not root.exists():
-                print(f"  [skip] missing {root}")
-                continue
-            picked = _pick_per_fold(root)
+            picked: dict[int, Path] = {}
+            retest_ds = retest_base / sb / ds
+            if retest_ds.exists():
+                for fold in range(5):
+                    matches = sorted((retest_ds / f"fold{fold}").glob("*/summary.json"))
+                    if matches:
+                        picked[fold] = matches[-1]
+            if len(picked) < 5:
+                root = base / sb / "result" / ds
+                if root.exists():
+                    fallback = _pick_per_fold(root)
+                    for fold, p in fallback.items():
+                        picked.setdefault(fold, p)
             for fold in range(5):
                 if fold not in picked:
                     print(f"  [warn] {sb}/{ds}/fold{fold} missing")

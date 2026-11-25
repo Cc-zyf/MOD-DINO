@@ -37,21 +37,18 @@
 |---|---|---|---|---|---|---|
 | `A/` | ✗ | ✗ | ✗ | off / plain | 24,077,089 | `v3_06_multiscale_cnn_fifth_path_off_*` ⚠️ |
 | `only1/` | ✓ | ✗ | ✗ | off / mrf | 22,682,913 | 同上 ⚠️ |
-| `only2/` | ✗ | ✓ | ✗ | on / plain | 23,880,481 | `09_dense_tokens_on_*` |
+| `only2/` | ✗ | ✓ | ✗ | on / plain | 23,892,753 | `03_subpatch_local_residual_fix` |
 | `only3/` | ✗ | ✗ | ✓ | off / plain | 24,252,585 | `deformable_lga_off_*` |
-| `v1v2/` | ✓ | ✓ | ✗ | on / mrf | 22,486,305 | `09_dense_tokens_on_*` |
+| `v1v2/` | ✓ | ✓ | ✗ | on / mrf | 22,498,577 | `03_subpatch_local_residual_fix` |
 | `v1v3/` | ✓ | ✗ | ✓ | off / mrf | 22,858,409 | `deformable_lga_off_*` |
-| `v2v3/` | ✗ | ✓ | ✓ | on / plain | 24,055,977 | `deformable_lga_on_*` |
-| `v1v2v3/` | ✓ | ✓ | ✓ | on / mrf | 22,661,801（冒烟实测）| `deformable_lga_on_*` |
+| `v2v3/` | ✗ | ✓ | ✓ | on / plain | 24,068,249 | `03_subpatch_local_residual_fix` |
+| `v1v2v3/` | ✓ | ✓ | ✓ | on / mrf | **22,674,073**（`state_dict`: 22,687,914）| `03_subpatch_local_residual_fix` |
 
-**参数量可加性 = 最强一致性证据**：以 A = 24,077,089 为基准，① = −1,394,176、② = −196,608、③ = +175,496，
-7 个沙盒实测值**全部零误差吻合**各自的命名组合 → 没有沙盒多带或少带模块。
+**参数量可加性 = 最强一致性证据**：以 `A = 24,077,089`（trainable 参数；含非训练 buffer 的 `state_dict` 总元素为 `24,090,929`）为基准，① = `−1,394,176`、② = `−184,336`（反卷积缩减 `−196,608` + Conditioner `+12,272`）、③ = `+175,496`，
+全部 8 个沙盒实测值**零误差吻合**各自的模块组合 → 没有任何沙盒多带或少带模块。
 
-> ⚠️ **② 的 −196,608 归因（易错点，已回代码核查）**：它**不来自 patch 投影层** —— 该层 kernel 16×16 不变，
-> stride/padding **不参与**参数量计算，实测新旧都是 295,296（**±0**）。
-> 真实来源是 **② 的连带效应**：`dpt.py:67` 的 `up_factor = 2 if self.patch_stride == 8 else 4`，
-> ② 让 token 网格 16×16 → 32×32，解码器上采样倍率 4 → 2，反卷积核由
-> `ConvTranspose2d(128,128,k=4,s=4)`（262,144）变为 `ConvTranspose2d(128,128,k=2,s=2)`（65,536）＝ **−196,608**。
+> ⚠️ **② 的 −184,336 归因（已回代码核查）**：patch 投影层本身参数量为 **±0**（kernel 16×16 不变，stride/padding 不参与参数量计算）。
+> `−196,608` 来自 `dpt.py` 的 `up_factor = 2 if self.patch_stride == 8 else 4`（token 网格 16×16 → 32×32 后，解码器反卷积核由 `ConvTranspose2d(128,128,k=4,s=4)` 262,144 缩为 `ConvTranspose2d(128,128,k=2,s=2)` 65,536）；子 patch 局部残差重加权器（Conditioner）新增 `+12,272`，合计 `−184,336`。
 
 > ### ⚠️ 重要：A / only1 的变体壳是 `v3_06`（历史遗留，切勿误用 EM=on）
 > `A/variant.py`、`only1/variant.py` 里写着 `VARIANT_ID = "v3_06_multiscale_cnn_fifth_path"`（双尺度 CNN 第五分支），
@@ -129,4 +126,3 @@ MRF_MODE=plain MRF_DIL=1,2,3 python 五折/code/only3/train_segdino.py \
 **已验证**（2026-10-07 冒烟）：四沙盒在各自配置下前向/反向均通过，deform 梯度流动正常；
 only3/v1v3 的 deform 注入网格已随 ② 关闭自动切到 16×16（engine.py 内 `_div` 逻辑），无 shape 冲突。
 
-**对照基座数字**（五折，历史）：A 0.7975/0.7875/0.7948 · ① 0.7979/0.7820/0.8011 · ② 0.8152/0.8262/0.8515 · ①② 0.8243/0.8245/0.8578 · ①②③(deformable) 0.8211/0.8303/0.8566。

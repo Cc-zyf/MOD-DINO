@@ -37,3 +37,9 @@ web_pth/
 .DS_Store
 .vscode/
 .idea/
+
+# sandbox-local outputs and status publisher workdirs
+/code/**/results/
+EVAL_STATE.json
+training-status/
+repeat-training-status/

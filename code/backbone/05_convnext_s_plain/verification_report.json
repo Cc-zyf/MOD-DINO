@@ -1,0 +1,78 @@
+{
+  "status": "DEEP_AUDIT_PASSED",
+  "files": {
+    "README.md": "45cae85953ce1dbae315631b426d441d45c31b6f324bdf579227fdb56b6cbc52",
+    "config.json": "b35ab84729ee17c69aa4d365a8a8211e3b26304a2975f73b88d8b2ea1bee217a",
+    "dataset.py": "b4482016dc579d66f4755e7db01e0b44a3f02e094f065eaf4f76876acae35bb8",
+    "frozen_formal/blocks.py": "4cd4bccad2d06e4a4103447c914b403f5309807567316774ffbcbdfbf093fab6",
+    "frozen_formal/candidate_projection.py": "ca1c421961908fc2bce9e77e8d63d058d0454b88b42ee651bd9e090f42f57bac",
+    "frozen_formal/engine.py": "f9a3feadb5dd4dd841aee0d3a4ae8660df0d2ce2769e4f2db856d230ab54d404",
+    "model.py": "3483f646104161c8d85d190459fe803687197243ef621fbb2318f8a4addee548",
+    "pretrained_manifest.json": "40127ceeb14a5d9f9171d2585b57a0ea6bf6749293210b431a05c049a9f9e118",
+    "run.py": "7e2a5fdee9e11704461323a95adf2a33e554a3650bc4e5d1072a81cf39035d75",
+    "scan_cpu_n1.py": "4b928ef61732f73fe6b2397487f49fe2dbd5a5a9c2bb12910d09560632cd16b0",
+    "test.py": "9bccdef81585510f5d0e8ed6170795fdb13ca22dd161019738983ce461fe4a04",
+    "train.py": "3d168af7616bc1a27caa933ac68b6afc861669003f9646ee77397a95d600c9b9",
+    "variant.py": "3fc84611be6925f2a87580645b40dfd77c26f1aebe17bde93e3de83fe885e82f"
+  },
+  "allowed_variant": {
+    "sandbox": "05_convnext_s_plain",
+    "backbone": "convnext_s",
+    "enhanced": false,
+    "pretrained": "/home/zyf/Desktop/compara_model/segdino/实验补强_20261117/pretrained/convnext_small_1k_224_ema.pth",
+    "pretrained_sha256": "fe969be0ad46c62ace0981c933ff47af59b9753365d71466efa6896571a879ad",
+    "input_size": [
+      256,
+      256
+    ],
+    "seed": 42,
+    "epochs": 50,
+    "batch_size": 4,
+    "optimizer": "AdamW",
+    "lr": 0.0001,
+    "weight_decay": 0.0001,
+    "loss": "BCEWithLogitsLoss",
+    "scheduler": null,
+    "formal_authorized": false,
+    "comparison": "plain_3x3_vs_MRF"
+  },
+  "audit": {
+    "sandbox": "05_convnext_s_plain",
+    "missing": [],
+    "compile_errors": [],
+    "dry_ok": true,
+    "formal_locked": true,
+    "config": {
+      "backbone": "convnext_s",
+      "enhanced": false
+    },
+    "tn3k_ext_ok": true
+  },
+  "post_repair_files": {
+    "README.md": "45cae85953ce1dbae315631b426d441d45c31b6f324bdf579227fdb56b6cbc52",
+    "adapters/candidate_projection_dynamic.py": "cbf39824663d5b95219a0239f048e01bfe59323ccba0c6f1b2a2ff87a895e5ca",
+    "config.json": "b35ab84729ee17c69aa4d365a8a8211e3b26304a2975f73b88d8b2ea1bee217a",
+    "dataset.py": "b4482016dc579d66f4755e7db01e0b44a3f02e094f065eaf4f76876acae35bb8",
+    "frozen_formal/blocks.py": "4cd4bccad2d06e4a4103447c914b403f5309807567316774ffbcbdfbf093fab6",
+    "frozen_formal/candidate_projection.py": "ca1c421961908fc2bce9e77e8d63d058d0454b88b42ee651bd9e090f42f57bac",
+    "frozen_formal/engine.py": "f9a3feadb5dd4dd841aee0d3a4ae8660df0d2ce2769e4f2db856d230ab54d404",
+    "model.py": "f51d78cdfed5c85669b86cbadbb0157ad647c3d22edc09eed861dd3f80f187f5",
+    "pretrained_manifest.json": "40127ceeb14a5d9f9171d2585b57a0ea6bf6749293210b431a05c049a9f9e118",
+    "run.py": "7e2a5fdee9e11704461323a95adf2a33e554a3650bc4e5d1072a81cf39035d75",
+    "scan_cpu_n1.py": "4b928ef61732f73fe6b2397487f49fe2dbd5a5a9c2bb12910d09560632cd16b0",
+    "test.py": "9bccdef81585510f5d0e8ed6170795fdb13ca22dd161019738983ce461fe4a04",
+    "train.py": "e9e4d33e792a7134438588bd13ea692bffd77d54ebbee989e8c05c162b17192d",
+    "variant.py": "3fc84611be6925f2a87580645b40dfd77c26f1aebe17bde93e3de83fe885e82f"
+  },
+  "deep_checks": {
+    "pretrained_load_and_forward": true,
+    "output_shape": [
+      1,
+      1,
+      256,
+      256
+    ],
+    "finite_output": true,
+    "formal_locked": true
+  }
+}
